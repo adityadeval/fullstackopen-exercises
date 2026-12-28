@@ -11,7 +11,10 @@ const Button = ({heading, score, updateScore}) => {
 
 const StatisticLine = (props) => {
   return (
-    <div> {props.text} {props.value}</div>
+    <tr>
+      <td>{props.text}</td>
+      <td>{props.value}</td>
+    </tr>
   )
 }
 
@@ -24,14 +27,16 @@ const Statistics = ({good, neutral, bad}) => {
   } 
   else {
     return (
-        <>
-          <StatisticLine text="good" value={good}/>
-          <StatisticLine text="neutral" value={neutral}/>
-          <StatisticLine text="bad" value={bad}/>
-          <StatisticLine text="total" value={total}/>
-          <StatisticLine text="average" value={(good*1 + neutral*0 + bad*-1) / total}/>
-          <StatisticLine text="positive" value={(good / total)*100 + "%"}/>
-        </>
+        <table>
+          <tbody>
+            <StatisticLine text="good" value={good}/>
+            <StatisticLine text="neutral" value={neutral}/>
+            <StatisticLine text="bad" value={bad}/>
+            <StatisticLine text="total" value={total}/>
+            <StatisticLine text="average" value={(good*1 + neutral*0 + bad*-1) / total}/>
+            <StatisticLine text="positive" value={(good / total)*100 + "%"}/>
+          </tbody>
+        </table>
     )
   } 
 }
